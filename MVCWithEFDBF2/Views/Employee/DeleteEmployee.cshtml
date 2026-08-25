@@ -1,0 +1,41 @@
+﻿@model MVCWithEFDBF2.Models.Employee
+@{
+    ViewBag.Title = "DeleteEmployee";
+}
+
+<h2 style="text-align:center;background-color:yellowgreen;color:orangered">Delete Employee</h2>
+@using (Html.BeginForm("DeleteEmployee", "Employee"))
+{
+    <table border="1">
+        <tr>
+            <td>Eid:</td>
+            <td>@Html.TextBoxFor(E => E.Eid, new { @readonly = "true" })</td>
+        </tr>
+        <tr>
+            <td>Ename:</td>
+            <td>@Html.TextBoxFor(E => E.Ename, new { @readonly = "true" })</td>
+        </tr>
+        <tr>
+            <td>Job:</td>
+            <td>@Html.TextBoxFor(E => E.Job, new { @readonly = "true" })</td>
+        </tr>
+        <tr>
+            <td>Salary:</td>
+            <td>@Html.TextBoxFor(E => E.Salary, new { @readonly = "true" })</td>
+        </tr>
+        <tr>
+            <td>Did:</td>
+            <td>@Html.TextBoxFor(E => E.Did, new { @readonly = "true" })</td>
+        </tr>
+    </table>
+    <font color="red">Are you sure of deleting the current record?</font>
+    <input type="submit" value="Yes" class="btn btn-primary" />
+
+
+    @Html.ActionLink("NO", "DisplayEmployees", null, new { @class = "btn btn-primary" })
+    //here comtroller name is optional
+} 
+@*@using (Html.BeginForm("DisplayEmployees","Employee"))
+            {
+
+            }*@

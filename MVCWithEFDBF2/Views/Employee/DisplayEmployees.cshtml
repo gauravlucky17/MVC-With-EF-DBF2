@@ -1,0 +1,39 @@
+﻿@model IEnumerable<MVCWithEFDBF2.Models.Employee>
+@{
+    ViewBag.Title = "DisplayEmployees";
+}
+
+<h2>DisplayEmployees</h2>
+
+<h2 style="text-align:center;background-color:yellowgreen;color:orangered">Employees Details</h2>
+@Html.ActionLink("Add New Employee","AddEmployee")
+<table border="1" class="table">
+    <tr>
+        <th>@Html.DisplayNameFor(E => E.Eid)</th>
+        <th>@Html.DisplayNameFor(E => E.Ename)</th>
+        <th>@Html.DisplayNameFor(E => E.Job)</th>
+        <th>@Html.DisplayNameFor(E => E.Salary)</th>
+        <th>@Html.DisplayNameFor(E => E.Status)</th>
+        <th>@Html.DisplayNameFor(E => E.Did)</th>
+        <th>@Html.DisplayNameFor(E => E.Department.Dname)</th>
+        <th>@Html.DisplayNameFor(E => E.Department.Location)</th>
+        <th>Actions</th>
+    </tr>
+    @foreach(var Employee in Model )
+            {
+                <tr>
+                    <td align="center">@Employee.Eid</td>
+                    <td align="center">@Employee.Ename</td>
+                    <td align="center">@Employee.Salary</td>
+                    <td align="center">@Employee.Status</td>
+                    <td align="center">@Employee.Did</td>
+                    <td align="center">@Employee.Department.Dname</td>
+                    <td align="center">@Employee.Department.Location</td>
+                    <td>
+                        @Html.ActionLink("Details", "DisplayEmployee", new { Eid = Employee.Eid })
+                        @Html.ActionLink("Edit", "EditEmployee", new { Eid = Employee.Eid })
+                        @Html.ActionLink("Delete", "DeleteEmployee", new { Eid = Employee.Eid })
+                    </td>
+                </tr>
+            }
+    </table>
